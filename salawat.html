@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>الصلاة على النبي ﷺ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #EDE0C4;
+    --parchment-deep: #E1D0A8;
+    --parchment-card: #F4EAD2;
+    --ink: #2B2118;
+    --ink-soft: #5A4C3B;
+    --maroon: #7A2530;
+    --maroon-deep: #5C1B23;
+    --gold: #A97D2E;
+    --gold-light: #C79A45;
+    --gold-glow: rgba(184,137,46,0.35);
+    --teal: #1F5C4E;
+    --teal-deep: #153F35;
+    --shadow: 0 8px 30px rgba(60,40,20,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 8%, rgba(184,137,46,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(31,92,78,0.08), transparent 45%),
+      var(--parchment);
+    color:var(--ink);
+    font-family:'Cairo', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:20px 14px 40px;
+  }
+  .app{
+    width:100%;
+    max-width:480px;
+  }
+
+  /* ===== Header ===== */
+  .ornament-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .ornament-row svg{ width:34px; height:20px; opacity:0.85; }
+  .ornament-row .line{
+    flex:1;
+    height:1px;
+    max-width:70px;
+    background:linear-gradient(to left, transparent, var(--gold), transparent);
+  }
+  h1{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size:2.1rem;
+    text-align:center;
+    margin:2px 0 4px;
+    color:var(--maroon-deep);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .subtitle{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    margin:0 0 14px;
+    font-weight:500;
+  }
+  .date-bar{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    align-items:center;
+    text-align:center;
+    color:var(--maroon-deep);
+    font-size:0.78rem;
+    font-weight:700;
+    background:var(--parchment-card);
+    border:1px solid rgba(184,137,46,0.4);
+    border-radius:999px;
+    padding:7px 14px;
+    margin:0 auto 20px;
+    width:fit-content;
+    max-width:100%;
+  }
+  .date-bar .sep{ color:var(--gold); }
+
+  /* ===== Qibla card ===== */
+  .qibla-card{
+    background:var(--parchment-card);
+    border:1.5px solid var(--gold);
+    border-radius:14px;
+    padding:20px 18px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+    text-align:center;
+  }
+  .qibla-card .title{
+    font-size:0.82rem;
+    font-weight:700;
+    color:var(--maroon-deep);
+    margin-bottom:14px;
+  }
+  .compass{
+    position:relative;
+    width:150px;
+    height:150px;
+    margin:0 auto 12px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #faf3e0, var(--parchment-card) 75%);
+    border:2px solid var(--gold-light);
+    box-shadow: inset 0 0 16px rgba(184,137,46,0.15), 0 6px 16px rgba(60,40,20,0.12);
+  }
+  .compass .tick{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Cairo', sans-serif;
+    font-size:0.72rem;
+    font-weight:700;
+    color:var(--ink-soft);
+  }
+  .compass .tick.n{ align-items:flex-start; padding-top:6px; }
+  .compass .tick.s{ align-items:flex-end; padding-bottom:6px; }
+  .compass .tick.e{ justify-content:flex-start; padding-right:6px; }
+  .compass .tick.w{ justify-content:flex-end; padding-left:6px; }
+  .compass-arrow{
+    position:absolute;
+    left:50%; top:50%;
+    width:4px; height:58px;
+    background:linear-gradient(to top, var(--maroon), var(--gold));
+    border-radius:4px;
+    transform-origin:50% 100%;
+    transform:translate(-50%,-100%) rotate(0deg);
+    transition:transform 0.4s ease;
+  }
+  .compass-arrow::before{
+    content:'';
+    position:absolute;
+    top:-6px; left:50%;
+    transform:translateX(-50%);
+    width:0; height:0;
+    border-left:7px solid transparent;
+    border-right:7px solid transparent;
+    border-bottom:12px solid var(--gold);
+  }
+  .compass-center{
+    position:absolute;
+    left:50%; top:50%;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--maroon-deep);
+    transform:translate(-50%,-50%);
+  }
+  .qibla-degree{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:1.1rem;
+    color:var(--teal-deep);
+    margin-bottom:4px;
+  }
+  .qibla-note{
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+    line-height:1.6;
+  }
+  .locate-btn{
+    background:var(--teal);
+    color:#fdf8ec;
+    border:none;
+    border-radius:999px;
+    padding:8px 18px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:0.78rem;
+    cursor:pointer;
+  }
+
+  /* ===== Quran khatmah log ===== */
+  .quran-card{
+    background:var(--parchment-card);
+    border:1.5px solid var(--gold);
+    border-radius:14px;
+    padding:20px 18px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+  }
+  .quran-card .title{
+    font-size:0.82rem;
+    font-weight:700;
+    color:var(--maroon-deep);
+    text-align:center;
+    margin-bottom:4px;
+  }
+  .quran-sub{
+    text-align:center;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .quran-progress{
+    height:8px;
+    border-radius:999px;
+    background:rgba(122,37,48,0.12);
+    overflow:hidden;
+    margin-bottom:14px;
+  }
+  .quran-progress-fill{
+    height:100%;
+    background:linear-gradient(to left, var(--gold-light), var(--gold));
+    border-radius:999px;
+    transition:width 0.4s ease;
+  }
+  .juz-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:7px;
+    margin-bottom:16px;
+  }
+  .juz-tile{
+    aspect-ratio:1;
+    border-radius:8px;
+    border:1.5px solid rgba(184,137,46,0.5);
+    background:var(--parchment);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all 0.15s ease;
+    user-select:none;
+  }
+  .juz-tile:hover{ border-color:var(--gold); }
+  .juz-tile.read{
+    background:linear-gradient(135deg, var(--gold-light), var(--gold));
+    color:#fdf8ec;
+    border-color:var(--maroon-deep);
+    box-shadow:0 2px 8px rgba(184,137,46,0.4);
+  }
+  .quran-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .khatmah-count{
+    font-size:0.78rem;
+    color:var(--teal-deep);
+    font-weight:700;
+  }
+  .khatmah-count span{
+    font-family:'Amiri', serif;
+    font-size:1.1rem;
+  }
+  .quran-reset{
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    font-family:'Cairo', sans-serif;
+    font-size:0.75rem;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .celebration{
+    position:fixed;
+    left:50%; bottom:24px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--maroon-deep);
+    color:#fdf3de;
+    padding:12px 22px;
+    border-radius:999px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:0.85rem;
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    opacity:0;
+    transition:all 0.4s ease;
+    z-index:50;
+    white-space:nowrap;
+  }
+  .celebration.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  /* ===== Full Quran section (external, trusted source) ===== */
+  .mushaf-card{
+    position:relative;
+    background:var(--parchment-card);
+    border:1.5px solid var(--gold);
+    border-radius:14px;
+    padding:24px 20px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+    text-align:center;
+  }
+  .mushaf-card .title{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size:1.3rem;
+    color:var(--maroon-deep);
+    margin-bottom:8px;
+  }
+  .mushaf-card p{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    line-height:1.8;
+    margin:0 0 16px;
+  }
+  .mushaf-links{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .mushaf-link{
+    display:block;
+    text-decoration:none;
+    background:var(--maroon);
+    color:#fdf3de;
+    border-radius:999px;
+    padding:11px 16px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:0.85rem;
+    transition:background 0.2s ease;
+  }
+  .mushaf-link:hover{ background:var(--maroon-deep); }
+  .mushaf-link.secondary{
+    background:transparent;
+    color:var(--teal-deep);
+    border:1.5px solid var(--teal);
+  }
+  .mushaf-link.secondary:hover{ background:rgba(31,92,78,0.08); }
+  .mushaf-note{
+    font-size:0.68rem;
+    color:var(--ink-soft);
+    margin-top:12px;
+    line-height:1.7;
+  }
+
+  /* ===== Phrase chips ===== */
+  .chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:4px 2px 14px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--gold);
+    background:var(--parchment-card);
+    color:var(--maroon-deep);
+    font-family:'Cairo', sans-serif;
+    font-weight:600;
+    font-size:0.85rem;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    white-space:nowrap;
+  }
+  .chip:hover{ background:#f8f0dc; }
+  .chip.active{
+    background:var(--maroon);
+    color:var(--parchment-card);
+    border-color:var(--maroon-deep);
+    box-shadow:0 4px 12px rgba(122,37,48,0.3);
+  }
+
+  /* ===== Manuscript card ===== */
+  .manuscript{
+    position:relative;
+    background:var(--parchment-card);
+    border:1.5px solid var(--gold);
+    border-radius:14px;
+    padding:30px 26px;
+    box-shadow:var(--shadow);
+    margin-bottom:26px;
+    min-height:120px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .manuscript::before, .manuscript::after,
+  .manuscript .c2::before, .manuscript .c2::after{
+    content:'';
+    position:absolute;
+    width:26px; height:26px;
+    border-top:2px solid var(--gold);
+    border-right:2px solid var(--gold);
+  }
+  .manuscript::before{ top:6px; right:6px; }
+  .manuscript::after{ top:6px; left:6px; transform:scaleX(-1); }
+  .manuscript .c2::before{ bottom:6px; right:6px; transform:scaleY(-1); }
+  .manuscript .c2::after{ bottom:6px; left:6px; transform:scale(-1,-1); }
+  .manuscript p{
+    font-family:'Amiri', serif;
+    font-size:1.35rem;
+    line-height:2.3;
+    color:var(--ink);
+    margin:0;
+    font-weight:700;
+  }
+
+  /* ===== Medallion counter ===== */
+  .medallion-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:26px;
+    user-select:none;
+  }
+  .medallion{
+    position:relative;
+    width:220px;
+    height:220px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .medallion svg{ position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+  .ring-bg{ fill:none; stroke:rgba(122,37,48,0.12); stroke-width:10; }
+  .ring-fg{ fill:none; stroke:var(--gold); stroke-width:10; stroke-linecap:round; transition:stroke-dashoffset 0.4s ease; }
+  .medallion-inner{
+    position:absolute;
+    inset:22px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #faf3e0, var(--parchment-card) 70%);
+    border:2px solid var(--gold-light);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-shadow: inset 0 0 20px rgba(184,137,46,0.15), 0 6px 18px rgba(60,40,20,0.15);
+    transition:transform 0.12s ease;
+  }
+  .medallion.tapped .medallion-inner{ transform:scale(0.94); }
+  .medallion-count{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:2.6rem;
+    color:var(--maroon-deep);
+    line-height:1;
+  }
+  .medallion-label{
+    font-family:'Cairo', sans-serif;
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    margin-top:6px;
+    font-weight:600;
+  }
+  .tap-hint{
+    margin-top:12px;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .float-plus{
+    position:absolute;
+    font-family:'Amiri', serif;
+    font-weight:700;
+    color:var(--teal);
+    font-size:1.2rem;
+    pointer-events:none;
+    animation: floatUp 0.7s ease-out forwards;
+  }
+  @keyframes floatUp{
+    0%{ opacity:1; transform:translateY(0); }
+    100%{ opacity:0; transform:translateY(-45px); }
+  }
+
+  /* ===== Stats ===== */
+  .stats{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .stat-box{
+    flex:1;
+    background:var(--parchment-card);
+    border:1px solid rgba(184,137,46,0.4);
+    border-radius:12px;
+    padding:14px 8px;
+    text-align:center;
+  }
+  .stat-box .num{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--teal-deep);
+  }
+  .stat-box .lbl{
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-top:2px;
+  }
+
+  /* ===== Goal selector ===== */
+  .goal-section{
+    background:var(--parchment-card);
+    border:1px solid rgba(184,137,46,0.4);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:16px;
+  }
+  .goal-section .title{
+    font-size:0.82rem;
+    font-weight:700;
+    color:var(--maroon-deep);
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .goal-chips{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+  }
+  .goal-chip{
+    flex:1;
+    text-align:center;
+    padding:8px 0;
+    border-radius:8px;
+    border:1.5px solid var(--teal);
+    color:var(--teal-deep);
+    font-weight:700;
+    font-size:0.85rem;
+    cursor:pointer;
+    background:transparent;
+    transition:all 0.2s ease;
+  }
+  .goal-chip.active{
+    background:var(--teal);
+    color:#fdf8ec;
+  }
+
+  .reset-btn{
+    display:block;
+    margin:0 auto;
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    font-family:'Cairo', sans-serif;
+    font-size:0.8rem;
+    text-decoration:underline;
+    cursor:pointer;
+    padding:6px;
+  }
+  .loading{
+    text-align:center;
+    color:var(--ink-soft);
+    padding:40px 0;
+    font-weight:600;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .float-plus{ animation:none; }
+    .medallion-inner{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="loading" id="loading">...جارٍ التحميل</div>
+</div>
+
+<script>
+(function(){
+  const CORNER_SVG = `<svg viewBox="0 0 40 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 20 Q10 20 10 12 Q10 4 18 4" stroke="#A97D2E" stroke-width="1.6" fill="none"/>
+    <circle cx="18" cy="4" r="2.4" fill="#A97D2E"/>
+    <path d="M22 20 Q30 20 30 12 Q30 4 38 4" stroke="#A97D2E" stroke-width="1.6" fill="none" transform="scale(-1,1) translate(-40,0)"/>
+  </svg>`;
+
+  const PHRASES = [
+    { label: "الصيغة الإبراهيمية", text: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ" },
+    { label: "صيغة مختصرة", text: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ وَسَلِّمْ" },
+    { label: "أقصر صيغة", text: "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ" },
+    { label: "صلاة وبركة", text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ" },
+    { label: "الصلاة الفاتحية", text: "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ الْفَاتِحِ لِمَا أُغْلِقَ، وَالْخَاتِمِ لِمَا سَبَقَ" },
+    { label: "صيغة الصحيحين", text: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ" },
+    { label: "صيغة الإمام الشافعي", text: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ كُلَّمَا ذَكَرَهُ الذَّاكِرُونَ، وَصَلِّ عَلَى مُحَمَّدٍ كُلَّمَا غَفَلَ عَنْ ذِكْرِهِ الْغَافِلُونَ" },
+    { label: "الصلاة النارية", text: "اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً، وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ، وَتَنْفَرِجُ بِهِ الْكُرَبُ، وَتُقْضَى بِهِ الْحَوَائِجُ، وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِيمِ، وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ، وَعَلَى آلِهِ وَصَحْبِهِ" },
+    { label: "الصلاة الكمالية", text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ عَدَدَ كَمَالَاتِ اللَّهِ وَكَمَا يَلِيقُ بِكَمَالَاتِهِ" }
+  ];
+
+  const GOALS = [33, 100, 300, 500];
+  const STORAGE_KEY = 'salawat-data';
+  const RADIUS = 90;
+  const CIRC = 2 * Math.PI * RADIUS;
+
+  // Default location (used if browser geolocation is unavailable/blocked)
+  const DEFAULT_LAT = 25.3934275;
+  const DEFAULT_LON = 32.5367437;
+  const KAABA_LAT = 21.4225;
+  const KAABA_LON = 39.8262;
+  let userCoords = { lat: DEFAULT_LAT, lon: DEFAULT_LON, isDefault: true };
+
+  const HIJRI_MONTHS = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+  const GREGORIAN_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  const QURAN_STORAGE_KEY = 'quran-khatmah-log';
+  let quranData = null;
+
+  function defaultQuranData(){
+    return { juz: new Array(30).fill(false), khatmahCount: 0 };
+  }
+
+  async function loadQuranData(){
+    try{
+      const res = await window.storage.get(QURAN_STORAGE_KEY, false);
+      quranData = res ? JSON.parse(res.value) : defaultQuranData();
+    }catch(e){
+      quranData = defaultQuranData();
+    }
+    if(!quranData.juz || quranData.juz.length !== 30) quranData.juz = new Array(30).fill(false);
+    if(typeof quranData.khatmahCount !== 'number') quranData.khatmahCount = 0;
+  }
+
+  async function saveQuranData(){
+    try{
+      await window.storage.set(QURAN_STORAGE_KEY, JSON.stringify(quranData), false);
+    }catch(e){
+      console.error('تعذر حفظ سجل القرآن', e);
+    }
+  }
+
+  function showCelebration(msg){
+    const el = document.createElement('div');
+    el.className = 'celebration';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 400);
+    }, 2800);
+  }
+
+  function gregorianToJD(y, m, d){
+    if(m < 3){ y -= 1; m += 12; }
+    const a = Math.floor(y / 100);
+    const b = 2 - a + Math.floor(a / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524.5;
+  }
+
+  function jdToHijri(jd){
+    jd = Math.floor(jd) + 0.5;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) + Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+    l = l - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+    const month = Math.floor((24 * l) / 709);
+    const day = l - Math.floor((709 * month) / 24);
+    const year = 30 * n + j - 30;
+    return { year, month, day };
+  }
+
+  function getHijriToday(){
+    const d = new Date();
+    const jd = gregorianToJD(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    return jdToHijri(jd);
+  }
+
+  function getGregorianLabel(){
+    const d = new Date();
+    return `${d.getDate()} ${GREGORIAN_MONTHS[d.getMonth()]} ${d.getFullYear()}م`;
+  }
+
+  function calcQiblaBearing(lat, lon){
+    const φ1 = lat * Math.PI / 180;
+    const λ1 = lon * Math.PI / 180;
+    const φ2 = KAABA_LAT * Math.PI / 180;
+    const λ2 = KAABA_LON * Math.PI / 180;
+    const Δλ = λ2 - λ1;
+    const y = Math.sin(Δλ) * Math.cos(φ2);
+    const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+    const θ = Math.atan2(y, x) * 180 / Math.PI;
+    return (θ + 360) % 360;
+  }
+
+  function todayStr(){
+    const d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+  }
+
+  function defaultData(){
+    return {
+      selected: 0,
+      totalCount: 0,
+      dailyGoal: 100,
+      daily: {},
+    };
+  }
+
+  let data = null;
+
+  async function loadData(){
+    try{
+      const res = await window.storage.get(STORAGE_KEY, false);
+      data = res ? JSON.parse(res.value) : defaultData();
+    }catch(e){
+      data = defaultData();
+    }
+    if(!data.daily) data.daily = {};
+    await loadQuranData();
+    render();
+  }
+
+  async function saveData(){
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify(data), false);
+    }catch(e){
+      console.error('تعذر حفظ البيانات', e);
+    }
+  }
+
+  function getStreak(){
+    let streak = 0;
+    let d = new Date();
+    while(true){
+      const key = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+      if(data.daily[key] && data.daily[key] > 0){
+        streak++;
+        d.setDate(d.getDate()-1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function render(){
+    const app = document.getElementById('app');
+    const t = todayStr();
+    const todayCount = data.daily[t] || 0;
+    const pct = Math.min(1, todayCount / data.dailyGoal);
+    const offset = CIRC * (1 - pct);
+    const streak = getStreak();
+
+    app.innerHTML = `
+      <div class="ornament-row">
+        <div class="line"></div>
+        ${CORNER_SVG}
+        <div class="line"></div>
+      </div>
+      <h1>الصلاة على النبي ﷺ</h1>
+      <p class="subtitle">«أَكْثِرُوا الصَّلَاةَ عَلَيَّ»</p>
+
+      <div class="date-bar" id="date-bar"></div>
+
+      <div class="chips" id="chips"></div>
+
+      <div class="manuscript">
+        <div class="c2"></div>
+        <p id="phrase-text"></p>
+      </div>
+
+      <div class="medallion-wrap">
+        <div class="medallion" id="medallion">
+          <svg viewBox="0 0 200 200">
+            <circle class="ring-bg" cx="100" cy="100" r="${RADIUS}"></circle>
+            <circle class="ring-fg" cx="100" cy="100" r="${RADIUS}"
+              stroke-dasharray="${CIRC}" stroke-dashoffset="${offset}"></circle>
+          </svg>
+          <div class="medallion-inner">
+            <div class="medallion-count" id="count-display">${todayCount}</div>
+            <div class="medallion-label">من ${data.dailyGoal} اليوم</div>
+          </div>
+        </div>
+        <div class="tap-hint">اضغط على المدالية لتسجيل صلاة</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box"><div class="num">${todayCount}</div><div class="lbl">اليوم</div></div>
+        <div class="stat-box"><div class="num">${data.totalCount}</div><div class="lbl">الإجمالي</div></div>
+        <div class="stat-box"><div class="num">${streak}</div><div class="lbl">أيام متتالية</div></div>
+      </div>
+
+      <div class="goal-section">
+        <div class="title">الهدف اليومي</div>
+        <div class="goal-chips" id="goal-chips"></div>
+      </div>
+
+      <div class="quran-card">
+        <div class="title">سجل ختم القرآن الكريم</div>
+        <div class="quran-sub">اضغط على كل جزء بعد الانتهاء من قراءته</div>
+        <div class="quran-progress"><div class="quran-progress-fill" id="quran-progress-fill"></div></div>
+        <div class="juz-grid" id="juz-grid"></div>
+        <div class="quran-footer">
+          <div class="khatmah-count">عدد الختمات: <span id="khatmah-count">0</span></div>
+          <button class="quran-reset" id="quran-reset">إعادة تعيين السجل</button>
+        </div>
+      </div>
+
+      <div class="mushaf-card">
+        <div class="ornament-row" style="margin-bottom:10px;">
+          <div class="line"></div>
+          ${CORNER_SVG}
+          <div class="line"></div>
+        </div>
+        <div class="title">القرآن الكريم كاملًا</div>
+        <p>لا يمكن عرض النص الكامل أو التلاوة الصوتية داخل هذا التطبيق، حرصًا على دقة نص القرآن الكريم. إليك رابطًا مباشرًا لمصحف إلكتروني موثوق للقراءة والاستماع والتفسير.</p>
+        <div class="mushaf-links">
+          <a class="mushaf-link" href="https://quran.com" target="_blank" rel="noopener">فتح المصحف الإلكتروني (Quran.com)</a>
+          <a class="mushaf-link secondary" href="https://quran.com/audio" target="_blank" rel="noopener">الاستماع للتلاوة بأصوات القراء</a>
+        </div>
+        <div class="mushaf-note">يوفر الموقع أيضًا تفعيل ألوان أحكام التجويد على النص وعدة روايات وتفاسير.</div>
+      </div>
+
+      <div class="qibla-card">
+        <div class="title">اتجاه القبلة</div>
+        <div class="compass">
+          <div class="tick n">شم</div>
+          <div class="tick s">جن</div>
+          <div class="tick e">شر</div>
+          <div class="tick w">غر</div>
+          <div class="compass-arrow" id="compass-arrow"></div>
+          <div class="compass-center"></div>
+        </div>
+        <div class="qibla-degree" id="qibla-degree"></div>
+        <div class="qibla-note" id="qibla-note"></div>
+        <button class="locate-btn" id="locate-btn">تحديث حسب موقعي الحالي</button>
+      </div>
+
+      <button class="reset-btn" id="reset-btn">إعادة تعيين عداد اليوم</button>
+    `;
+
+    // date bar
+    const hijri = getHijriToday();
+    document.getElementById('date-bar').innerHTML =
+      `${getGregorianLabel()} <span class="sep">•</span> ${hijri.day} ${HIJRI_MONTHS[hijri.month - 1]} ${hijri.year}هـ`;
+
+    // qibla
+    renderQibla();
+
+    // phrase text
+    document.getElementById('phrase-text').textContent = PHRASES[data.selected].text;
+
+    // chips
+    const chipsEl = document.getElementById('chips');
+    PHRASES.forEach((p, i) => {
+      const c = document.createElement('div');
+      c.className = 'chip' + (i === data.selected ? ' active' : '');
+      c.textContent = p.label;
+      c.addEventListener('click', () => {
+        data.selected = i;
+        saveData();
+        render();
+      });
+      chipsEl.appendChild(c);
+    });
+
+    // goal chips
+    const goalEl = document.getElementById('goal-chips');
+    GOALS.forEach(g => {
+      const c = document.createElement('div');
+      c.className = 'goal-chip' + (g === data.dailyGoal ? ' active' : '');
+      c.textContent = g;
+      c.addEventListener('click', () => {
+        data.dailyGoal = g;
+        saveData();
+        render();
+      });
+      goalEl.appendChild(c);
+    });
+
+    // quran juz grid
+    renderJuzGrid();
+    document.getElementById('quran-reset').addEventListener('click', () => {
+      quranData.juz = new Array(30).fill(false);
+      saveQuranData();
+      renderJuzGrid();
+    });
+
+    // medallion tap
+    const medallion = document.getElementById('medallion');
+    medallion.addEventListener('click', onTap);
+
+    // reset
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      const key = todayStr();
+      data.daily[key] = 0;
+      saveData();
+      render();
+    });
+
+    // locate button
+    document.getElementById('locate-btn').addEventListener('click', () => {
+      const btn = document.getElementById('locate-btn');
+      btn.textContent = '...جارٍ التحديد';
+      if(!navigator.geolocation){
+        btn.textContent = 'الموقع غير مدعوم في هذا المتصفح';
+        setTimeout(() => btn.textContent = 'تحديث حسب موقعي الحالي', 2200);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude, isDefault: false };
+          renderQibla();
+          btn.textContent = 'تم التحديث ✓';
+          setTimeout(() => btn.textContent = 'تحديث حسب موقعي الحالي', 2000);
+        },
+        () => {
+          btn.textContent = 'تعذّر الوصول للموقع';
+          setTimeout(() => btn.textContent = 'تحديث حسب موقعي الحالي', 2200);
+        }
+      );
+    });
+  }
+
+  function renderJuzGrid(){
+    const grid = document.getElementById('juz-grid');
+    const fill = document.getElementById('quran-progress-fill');
+    const countEl = document.getElementById('khatmah-count');
+    if(!grid) return;
+
+    grid.innerHTML = '';
+    quranData.juz.forEach((isRead, i) => {
+      const tile = document.createElement('div');
+      tile.className = 'juz-tile' + (isRead ? ' read' : '');
+      tile.textContent = i + 1;
+      tile.addEventListener('click', () => {
+        quranData.juz[i] = !quranData.juz[i];
+        saveQuranData();
+        renderJuzGrid();
+        if(quranData.juz.every(x => x)){
+          quranData.khatmahCount += 1;
+          quranData.juz = new Array(30).fill(false);
+          saveQuranData();
+          renderJuzGrid();
+          showCelebration('تمّت ختمة كاملة! تقبّل الله 🌙');
+        }
+      });
+      grid.appendChild(tile);
+    });
+
+    const readCount = quranData.juz.filter(Boolean).length;
+    fill.style.width = `${(readCount / 30) * 100}%`;
+    countEl.textContent = quranData.khatmahCount;
+  }
+
+  function renderQibla(){
+    const bearing = calcQiblaBearing(userCoords.lat, userCoords.lon);
+    const arrow = document.getElementById('compass-arrow');
+    const degEl = document.getElementById('qibla-degree');
+    const noteEl = document.getElementById('qibla-note');
+    if(!arrow) return;
+    arrow.style.transform = `translate(-50%,-100%) rotate(${bearing}deg)`;
+    degEl.textContent = `${Math.round(bearing)}° من الشمال`;
+    noteEl.textContent = userCoords.isDefault
+      ? 'محسوبة تقريبًا حسب موقعك العام. اضغط الزر أدناه لحساب أدق باستخدام موقعك الحالي.'
+      : 'محسوبة بدقة حسب موقعك الحالي. وجّه أعلى الجوال نحو الشمال ثم أدر جسمك بمقدار الزاوية الظاهرة.';
+  }
+
+  function onTap(e){
+    const t = todayStr();
+    data.daily[t] = (data.daily[t] || 0) + 1;
+    data.totalCount += 1;
+    saveData();
+
+    const medallion = document.getElementById('medallion');
+    medallion.classList.add('tapped');
+    setTimeout(() => medallion.classList.remove('tapped'), 120);
+
+    // floating +1
+    const rect = medallion.getBoundingClientRect();
+    const plus = document.createElement('div');
+    plus.className = 'float-plus';
+    plus.textContent = '+١';
+    const x = (e.clientX || rect.left + rect.width/2) - rect.left;
+    const y = (e.clientY || rect.top + rect.height/2) - rect.top;
+    plus.style.left = x + 'px';
+    plus.style.top = y + 'px';
+    medallion.appendChild(plus);
+    setTimeout(() => plus.remove(), 700);
+
+    // update display without full re-render for smoothness
+    const todayCount = data.daily[t];
+    document.getElementById('count-display').textContent = todayCount;
+    const pct = Math.min(1, todayCount / data.dailyGoal);
+    const offset = CIRC * (1 - pct);
+    document.querySelector('.ring-fg').setAttribute('stroke-dashoffset', offset);
+    document.querySelectorAll('.stat-box .num')[0].textContent = todayCount;
+    document.querySelectorAll('.stat-box .num')[1].textContent = data.totalCount;
+  }
+
+  loadData();
+})();
+</script>
+</body>
+</html>
